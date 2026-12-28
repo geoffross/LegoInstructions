@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#d3e6f0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16222b" media="(prefers-color-scheme: dark)">
+  <title>Lego Instructions</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="home">
+    <header class="top">
+      <h1><a href="#/">Lego Instructions</a></h1>
+      <input id="search" type="search" placeholder="Set name or number" aria-label="Search by set name or number" autocomplete="off">
+      <nav id="categories" aria-label="Categories"></nav>
+    </header>
+    <p id="status" role="status">Loading…</p>
+    <div id="sections"></div>
+  </main>
+
+  <section id="reader" hidden aria-label="Booklet reader">
+    <header class="bar">
+      <a id="close" class="button" href="#/">Home</a>
+      <div id="heading"><strong id="title"></strong><nav id="siblings" aria-label="Books in this set"></nav></div>
+      <div class="tools">
+        <button id="layout" type="button"></button>
+        <button id="zoom" type="button"></button>
+        <button id="full" type="button">Full screen</button>
+      </div>
+    </header>
+    <div id="stage" tabindex="-1"><div id="pages"></div><p id="message" role="status"></p></div>
+    <dialog id="resume" aria-labelledby="resumetitle">
+      <p id="resumetitle"></p>
+      <button id="resumeyes" type="button" autofocus></button>
+      <button id="resumeno" type="button">Start at the beginning</button>
+    </dialog>
+    <footer class="bar">
+      <button id="back" type="button">Back</button>
+      <input id="slider" type="range" min="1" step="1" aria-label="Page">
+      <output id="counter" for="slider"></output>
+      <button id="next" type="button">Next</button>
+      <a id="nextbook" class="button" hidden></a>
+    </footer>
+  </section>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
